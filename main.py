@@ -53,7 +53,7 @@ def D(b,m):
 def U(b,m,c,w):
  p=b[m[-1]];b[m[-1]]=0;E[0]-=V[p+2][m[-1]];H[0]^=Z[p+2][m[-1]];o=p//2 if w else p;b[m[0]]=o;E[0]+=V[o+2][m[0]];H[0]^=Z[o+2][m[0]]
  for k,q in c:b[k]=q;E[0]+=V[q+2][k];H[0]^=Z[q+2][k];O[0]+=1
-T={};Y=[0];B=5000;L=[[0,0]for _ in range(64)];I=[[0]*32 for _ in range(32)]
+T={};Y=[0];B=8000;L=[[0,0]for _ in range(64)];I=[[0]*32 for _ in range(32)]
 class A(Exception):pass
 def Q(b,s,a,e,p,q):
  if q>=40:return 0
