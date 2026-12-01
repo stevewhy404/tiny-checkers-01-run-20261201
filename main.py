@@ -8,11 +8,11 @@ for i in range(32):
   if 0<=z<8 and 0<=w<8:j.append((x*4+y//2,z*4+w//2,a));M[i*32+z*4+w//2]=x*4+y//2
   if 0<=x<8 and 0<=y<8:s.append((x*4+y//2,a))
  J.append(j);S.append(s)
-P=[0,1,2,4,6,9,13,30]
-K=[int(c)*2 for c in '01211343245413430121134324541343']
+P=[int(c,36)-1 for c in '09591110266358847bb8cffbghhh1110']
+K=[int(c,36)-6 for c in '06936c936cf9cif99fic9fc639c63960']
 V=[[0]*32 for _ in range(5)]
 for i in range(32):
- V[3][i]=100+P[i//4];V[4][i]=275+K[i];V[1][i]=-100-P[7-i//4];V[0][i]=-275-K[31-i]
+ V[3][i]=100+P[i];V[4][i]=130+K[i];V[1][i]=-100-P[31-i];V[0][i]=-130-K[31-i]
 Z=[[0]*32 for _ in range(5)];x=12345
 for c in range(5):
  for i in range(32):x^=x<<13;x^=x>>7;x^=x<<17;x&= (1<<64)-1;Z[c][i]=x
@@ -57,7 +57,7 @@ T={};Y=[0];B=5000;L=[[0,0]for _ in range(64)];I=[[0]*32 for _ in range(32)]
 class A(Exception):pass
 def Q(b,s,a,e,p,q):
  if q>=40:return 0
- v=s*E[0]*(32+max(0,24-O[0]))//32
+ v=s*E[0]*(120-O[0])//96
  if v>=e:return v
  if v>a:a=v
  if p>16:return a
@@ -85,8 +85,8 @@ def F(b,s,d,a,e,p,q):
  m=G(b,s)
  if not m:return -1000000+p
  for j,(k2,mm) in enumerate(m):
-  if t and t[2] is not None and mm==t[2]:m[j]=(k2-200000,mm)
-  elif mm==L[p][0] or mm==L[p][1]:m[j]=(k2-100000,mm)
+  if t and mm==t[2]:m[j]=(k2-200000,mm)
+  elif mm in L[p]:m[j]=(k2-100000,mm)
   else:m[j]=(k2-I[mm[0]][mm[-1]]//16,mm)
  m.sort()
  x=None;v=-1000000;o=a
