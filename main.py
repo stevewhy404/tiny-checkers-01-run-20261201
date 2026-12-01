@@ -15,7 +15,7 @@ for i in range(32):
  V[3][i]=100+P[i//4];V[4][i]=275+K[i];V[1][i]=-100-P[7-i//4];V[0][i]=-275-K[31-i]
 Z=[[0]*32 for _ in range(5)];x=12345
 for c in range(5):
- for i in range(32):x=(x*6364136223846793005+1)&(1<<64)-1;Z[c][i]=x
+ for i in range(32):x^=x<<13;x^=x>>7;x^=x<<17;x&= (1<<64)-1;Z[c][i]=x
 E=[0];O=[24];H=[0]
 def C(b,i,p,s,h,v,o):
  z=0
@@ -53,28 +53,30 @@ def D(b,m):
 def U(b,m,c,w):
  p=b[m[-1]];b[m[-1]]=0;E[0]-=V[p+2][m[-1]];H[0]^=Z[p+2][m[-1]];o=p//2 if w else p;b[m[0]]=o;E[0]+=V[o+2][m[0]];H[0]^=Z[o+2][m[0]]
  for k,q in c:b[k]=q;E[0]+=V[q+2][k];H[0]^=Z[q+2][k];O[0]+=1
-T={};Y=[0];B=7000;L=[[0,0]for _ in range(64)];I=[[0]*32 for _ in range(32)]
+T={};Y=[0];B=5000;L=[[0,0]for _ in range(64)];I=[[0]*32 for _ in range(32)]
 class A(Exception):pass
-def Q(b,s,a,e,p):
+def Q(b,s,a,e,p,q):
+ if q>=40:return 0
  v=s*E[0]*(32+max(0,24-O[0]))//32
  if v>=e:return v
  if v>a:a=v
- if p>24:return a
+ if p>16:return a
  m=W(b,s)
  if not m:return a
  m.sort()
  for _,x in m:
   c,w=D(b,x);Y[0]+=1
   if Y[0]>B:raise A
-  v=-Q(b,-s,-e,-a,p+1);U(b,x,c,w)
+  v=-Q(b,-s,-e,-a,p+1,0);U(b,x,c,w)
   if v>a:a=v
   if a>=e:return a
  return a
-def F(b,s,d,a,e,p):
+def F(b,s,d,a,e,p,q):
+ if q>=40:return 0
  Y[0]+=1
  if Y[0]>B:raise A
- if d<=0:return Q(b,s,a,e,p)
- k=(H[0],s,d);t=T.get(k)
+ if d<=0:return Q(b,s,a,e,p,q)
+ k=(H[0],s,d,q);t=T.get(k)
  if t:
   f,v,_=t
   if f==0:return v
@@ -89,7 +91,7 @@ def F(b,s,d,a,e,p):
  m.sort()
  x=None;v=-1000000;o=a
  for _,z in m:
-  c,w=D(b,z);v2=-F(b,-s,d-1,-e,-a,p+1);U(b,z,c,w)
+  c,w=D(b,z);v2=-F(b,-s,d-1,-e,-a,p+1,0 if c else q+1);U(b,z,c,w)
   if v2>v:v=v2;x=z
   if v>a:a=v
   if a>=e:
@@ -99,17 +101,17 @@ def F(b,s,d,a,e,p):
    break
  T[k]=(1 if v>=e else 2 if v<=o else 0,v,x)
  return v
-def R(b,s):
- T.clear();E[0]=sum(V[q+2][i]for i,q in enumerate(b));O[0]=sum(1 for q in b if q);H[0]=0
- for i,q in enumerate(b):
-  if q:H[0]^=Z[q+2][i]
+def R(b,s,q):
+ T.clear();E[0]=sum(V[q2+2][i]for i,q2 in enumerate(b));O[0]=sum(1 for q2 in b if q2);H[0]=0
+ for i,q2 in enumerate(b):
+  if q2:H[0]^=Z[q2+2][i]
  m=G(b,s)
  if len(m)==1:return m[0][1]
  n=list(b);e0=E[0];o0=O[0];h0=H[0];w=m[0][1]
  for d in range(1,15):
   try:
-   Y[0]=0;F(b,s,d,-1000000,1000000,0)
-   t=T.get((H[0],s,d))
+   Y[0]=0;F(b,s,d,-1000000,1000000,0,q)
+   t=T.get((H[0],s,d,q))
    if t and t[2]:w=t[2]
   except A:
    b[:]=n;E[0]=e0;O[0]=o0;H[0]=h0;break
@@ -119,11 +121,11 @@ def p(a,d):
  r=u.Request(X+a,data=json.dumps(d).encode(),headers={"content-type":"application/json"})
  try:
   with u.urlopen(r)as x:return json.load(x)
- except Exception as e:sys.exit(f"{a}: {e}")
+ except Exception as e:sys.exit(e)
 while 1:
  g=p("/game",{})
  if g["status"]=="done":break
  while g["status"]=="your_move":
-  b=[{'b':1,'B':2,'w':-1,'W':-2}.get(c,0)for c in g["position"].split()[0]]
-  m=R(b,1 if g["colour"]=="black" else -1)
+  z=g["position"].split();b=[{'b':1,'B':2,'w':-1,'W':-2}.get(c,0)for c in z[0]]
+  m=R(b,1 if g["colour"]=="black" else -1,int(z[2]))
   g=p("/move",{"game":g["game"],"move":"".join(N[i]for i in m)})
