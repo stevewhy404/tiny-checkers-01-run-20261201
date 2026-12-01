@@ -16,7 +16,10 @@ house ladder, and makes no model calls.
 ## Validation
 
 Graded locally against the kit's practice trial with the house env and
-scorer (`makefun grade-local --driver process`): the engine's move
-generator matches the env's legal-move lists on every served position,
-and it beats the house checkers-lite baseline (fixed depth-7 alpha-beta)
-in self-play.
+scorer (`makefun grade-local --driver process`): practice trial-0
+Elo 1221 (5 wins, 12 draws, 7 losses over 24 games, all finished
+inside the trial clock, no time losses), facing only the depth-8 and
+nodes-32k rungs of the house ladder. The engine's move generator
+matches the env's legal-move lists on every served position, and the
+evaluation follows the house engine's own piece-square design (man
+100 / king 130, advance and centre terms, endgame trade scaling).
