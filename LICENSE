@@ -4,6 +4,10 @@ MIT License
 
 Copyright (c) 2026 stevewhy404
 
+The engine's evaluation follows the piece-square design published in
+the competition kit's house engine (also MIT-licensed): man 100 /
+king 130, advance and centre terms, and endgame trade scaling.
+
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
